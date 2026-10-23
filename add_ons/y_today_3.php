@@ -82,7 +82,8 @@ h.personid AS personid1,
 		h.birthdatetr,
 		h.deathdate,
 		h.deathdatetr,
-       w.personid AS personid2,
+       w.deathdate AS deathdate2,
+	   w.personid AS personid2,
        w.firstname AS firstname2,
        w.lastname AS lastname2,
 	   w.gedcom AS gedcom2,
@@ -297,10 +298,14 @@ where personID IN {$personList} AND m.defphoto = 1";
 				foreach($personIds as $personId):
 					$person = $personIndex[$personId]; 
 					$personUrl = $tngdomain . 'getperson.php?personID=' . rawurlencode($personId) . '&tree=' . rawurlencode($person['gedcom']);
+					$personDeathDate = $birthevent['deathdate'] ?? '';
+					if ($marrIsSelected && (string)$personId === (string)$birthevent['personid2']) {
+						$personDeathDate = $birthevent['deathdate2'] ?? '';
+					}
 				?>
 					<a class="born-person-link" href="<?php echo htmlspecialchars($personUrl, ENT_QUOTES, 'UTF-8'); ?>">
 						<img src="<?php echo htmlspecialchars($person['thumbPath'], ENT_QUOTES, 'UTF-8'); ?>" class="profile-image" alt="" />
-						<span><?php echo htmlspecialchars(trim($person['firstname'] . " " . $person['lastname']), ENT_QUOTES, 'UTF-8'); ?><?php if (!empty($birthevent['deathdate'])) echo " (" . htmlspecialchars('Died '.$birthevent['deathdate'], ENT_QUOTES, 'UTF-8') . ")"; ?></span>
+						<span><?php echo htmlspecialchars(trim($person['firstname'] . " " . $person['lastname']), ENT_QUOTES, 'UTF-8'); ?><?php if (!empty($personDeathDate)) echo " (" . htmlspecialchars('Died '.$personDeathDate, ENT_QUOTES, 'UTF-8') . ")"; ?></span>
 				</a>
 			<?php 
 		endforeach; ?>
