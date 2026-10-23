@@ -102,11 +102,6 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
     </div>	
 </div>
 
-
-
-
-
-
 <!------------Welcome 1 - dv1------------------------------------->
 	<div class = "welcomeText_1">
 		<?php	
@@ -122,12 +117,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 	</div>
 
 
-
-
-
 <!-- Ancestors =====================================-->
 <!-- Person 1A =====================================-->
-
 <section class="family-charts">
   <h2 id="family-charts-title"style="text-align: center; padding-top: 10px; ">Explore our elders</h2>
   <br />
@@ -165,7 +156,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
     </li>
     
 	<li>
-    <!--person 3---->	 
+<!--person 3---->	 
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor3; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor3; ?>" alt="">
@@ -179,7 +170,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		</div>
     </li>
 	<li>
-    <!--person 4---->	 
+<!--person 4---->	 
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor4; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor4; ?>" alt="">
@@ -207,7 +198,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		</div>
     </li>
 	<li>
-    <!--person 6---->	 
+<!--person 6---->	 
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor6; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor6; ?>" alt="">
@@ -222,7 +213,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		</div>
     </li>
 	<li>
-    <!--person 7---->	 
+<!--person 7---->	 
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor7; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor7; ?>" alt="">
@@ -237,7 +228,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		</div>
     </li>
 	<li>
-    <!--person 8 ---->	 
+<!--person 8 ---->	 
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor7; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor8; ?>" alt="">
@@ -257,8 +248,6 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 <!-------------------------------------------------->
 <!-- Add this before your first target div -->
 <div class="flex-container">
-	
-	
 	<!------------On This Day - dv2 -------------------------------------->
 	<div class = "welcomeText_gone">
 		<div class="gone_header">On This Day</div>
@@ -282,7 +271,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			echo "<li><a href=\"login.php\">{$text['mnulogon']}</a></li>\n";
 			echo "<li><a href=\"newacctform.php\">Request Access</a></li>\n";
 		}
-		echo "<li><a href=\"add_ons/y_today_3.php\">Yesterday - Today - Tomorrow</a></li>\n"; 
+		echo "<li><a href=\"add_ons/y_today_3.php\">Family events around today</a></li>\n"; 
 		echo "<li><a href=\"anniversaries.php\">Anniversaries</a></li>\n";
 		echo "<li><a href=\"add_ons/search-names.php\">Quick Search</a></li>\n";
 		echo "<li><a href=\"calendar.php\">Calendar</a></li>\n";
@@ -292,14 +281,14 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		</ul>
 	</div>
 	
-	<!-- --- Random Photo - dv5 ------------------------------------------ -->
+<!-- --- Random Photo - dv5 ------------------------------------------ -->
 	<div class="welcomeText_1 random-photo" >		
 		<div>
 		<?php include("randomphoto.php"); ?>
 		</div>
 	</div>
 
-	<!-- -------------Top Surnames dv6------------------------------------------------->
+<!-- -------------Top Surnames dv6------------------------------------------------->
 	<div class="top_surnames">
 		<span class="header">Top Surnames</span>
 		<?php 
@@ -309,13 +298,11 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 	</div>
 </div>
 
-	<!------------Privacy-------------------------------------->
+<!------------Privacy-------------------------------------->
 	<div class = "welcomeText_1" style="margin-bottom:">
 		<p><?php echo ""; //$b_general; ?></p>
 		<p><?php echo $privacy; ?> </p>
 	</div>
-
-
 
 <?php
 tng_footer( "" );
