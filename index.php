@@ -20,27 +20,9 @@ $tng_login = $tngdomain."login.php";
 $tng_contact = $tngdomain."suggest.php";
 $tng_register = $tngdomain. "newacctform.php";
 
-/** home page content text ********************************************************* */
-$c1_notloggedin1 = "<strong>Welcome.</strong><br />Explore the genealogy of the Upadhyaya, Travadi and Trivedi families. Choose one of the eight family members below. Select <strong>More</strong> to visit that card’s earliest known person.";
-$c2_notloggedin = "You will be able to see some genealogy data but all details of living individuals will be blocked.<br />
-Do login to see all data and photos.<br />If you think you are part of our genealogy project, please do <a href=\"$tng_register\"><strong>Request Access </strong></a>
-or <a href='/contact-us/'><b>Contact Me</b></strong></a> for more details";
-
-$a_welcome = " Explore one of the eight family members below. Select More to visit that their earliest known ancestor.
-If you have any additional information, please share by <a href=\"$tng_contact\">Contacting us.</a>";
-$b_general = "We are tracking Descendants of 8 individuals.
-<ul>
-<li>Click a photo or name to visit that person’s page.</li>
-<li>Click the earliest ancestor’s name to see their descendant chart.</li>
-<li>Large charts may require scrolling.</li>
-</ul>
-";
-
+/** Home page privacy notice ******************************************************/
 $privacy = "<b>Privacy and Data Protection: </b>
 <br/>To protect your data, we have a closed community. Access to information about living individuals requires approval. All changes are reviewed by administrators.";
-
-$c2_loggedin = "<strong>Welcome</strong>xplore the genealogy of the Upadhyaya, Travadi and Trivedi families..<br />
-If suggest.php'><b>Contact Me</b></strong></a> ";
 
 /*** Define ancestor variables ****/
 $personAncestor1 = $tngdomain . "/getperson.php?personID=I577&tree=upavadi_1";
@@ -102,27 +84,42 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
     </div>	
 </div>
 
-<!------------Welcome 1 - dv1------------------------------------->
-	<div class = "welcomeText_1">
-		<?php	
-		/*** Current user message ***************************************************/
-		if( $currentuser ) {		
-			echo "<p><strong>Welcome ". $currentuserdesc. "</strong>". $a_welcome. "</p>"
-			;
-		} else {
-		echo $c1_notloggedin1;
-		echo "<p> You are not logged in. Please <a href=\"$tng_login\"><strong>Log in</strong></a> or <a href=\"$tng_register\"><strong>Request Access </strong></a> for a new account.</p>";
-		}
-		?>			
-	</div>
+<!----------------Home page introduction --------------------------------------->
+<section class="home-intro" aria-labelledby="home-intro-title">
+    <div class="home-intro-copy">
+        <?php if ($currentuser): ?>
+            <p class="home-intro-eyebrow">Explore the family</p>
+            <h1 id="home-intro-title">Welcome back<?php if (trim(strip_tags($currentuserdesc)) !== ''): ?>, <?php echo htmlspecialchars(strip_tags($currentuserdesc), ENT_QUOTES, $session_charset); ?><?php endif; ?></h1>
+            <p>Choose one of the eight family profiles below. Select <strong>More</strong> to view that profile's earliest known ancestor.</p>
+        <?php else: ?>
+            <p class="home-intro-eyebrow">A private family album</p>
+            <h1 id="home-intro-title">Welcome. Come and meet the family.</h1>
+            <p>Explore the genealogy of the Upadhyaya, Travadi and Trivedi families through photographs, stories and family connections.</p>
+        <?php endif; ?>
+    </div>
+
+    <aside class="home-intro-card">
+        <?php if ($currentuser): ?>
+            <h2>Information to share?</h2>
+            <p>Have a family update or correction? Contact us. Access to details about living people depends on your approved account access.</p>
+            <a class="home-intro-button" href="<?php echo htmlspecialchars($tng_contact, ENT_QUOTES, $session_charset); ?>">Contact Us</a>
+        <?php else: ?>
+            <h2>Family member?</h2>
+            <p>Log in to see the records and photos available to your account, or request access to join the project.</p>
+            <div class="home-intro-actions">
+                <a class="home-intro-button" href="<?php echo htmlspecialchars($tng_login, ENT_QUOTES, $session_charset); ?>">Log In</a>
+                <a class="home-intro-button home-intro-button-secondary" href="<?php echo htmlspecialchars($tng_register, ENT_QUOTES, $session_charset); ?>">Request Access</a>
+            </div>
+        <?php endif; ?>
+    </aside>
+</section>
 
 
 <!-- Ancestors =====================================-->
 <!-- Person 1A =====================================-->
-<section class="family-charts">
-  <h2 id="family-charts-title"style="text-align: center; padding-top: 10px; ">Explore our elders</h2>
-  <br />
-  
+<section class="family-charts" aria-labelledby="family-charts-title">
+  <p class="family-charts-eyebrow">WHERE IT ALL BEGINS</p>
+  <h2 id="family-charts-title">Our Elders</h2>
 
   <ul class="family-chart-list">
     <li>
@@ -130,7 +127,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 		<div class="ancestor-card">
 			<a href="<?php echo $personAncestor1; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor1; ?>" alt="">
-				<span class="ancestor">Jatashanker Juthabhai Upadhyaya</span>
+				<span class="ancestor">Jatashanker Juthabhai Upadhyaya</span>1891 - 1981
+				<span class="family">Upadhyaya Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -146,6 +144,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 				<span class="ancestor">Rambhaben Vireshwar Vyas
 				
 			</span>
+				<span class="family">Vyas Line</span>
 			</a>
 			
 			<details class="ancestor-details">
@@ -161,7 +160,7 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			<a href="<?php echo $personAncestor3; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor3; ?>" alt="">
 				<span class="ancestor">Pranshanker Bhawanishanker Joshi
-				</span>
+				</span>1867 - 1958				<span class="family">Joshi Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -175,7 +174,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			<a href="<?php echo $personAncestor4; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor4; ?>" alt="">
 				<span class="ancestor">Dulerai Tribhovan Pandya
-				</span>
+				</span>1900 - 1946
+				<span class="family">Pandya Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -189,7 +189,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			<a href="<?php echo $personAncestor5; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor5; ?>" alt="">
 				<span class="ancestor">Karsanji Dahyabhai Travadi
-				</span>
+				</span>1896 - 1961
+				<span class="family">Travadi Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -203,8 +204,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			<a href="<?php echo $personAncestor6; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor6; ?>" alt="">
 				<span class="ancestor">Dhankunver Shivshanker Trivedi
-
-				</span>
+				</span>1904 - 1990
+				<span class="family">Trivedi Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -218,8 +219,8 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 			<a href="<?php echo $personAncestor7; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor7; ?>" alt="">
 				<span class="ancestor">Dahyabhai Ranchhodji Desai
-
-				</span>
+				</span>1906 - 1981
+				<span class="family">Desai Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -230,11 +231,11 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 	<li>
 <!--person 8 ---->	 
 		<div class="ancestor-card">
-			<a href="<?php echo $personAncestor7; ?>">
+			<a href="<?php echo $personAncestor8; ?>">
 				<img class="ancestor_image" src="<?php echo $imageAncestor8; ?>" alt="">
 				<span class="ancestor">Shantagauri Bhikhabhai Naik
-
-				</span>
+				</span>1911 - 1969
+				<span class="family">Naik Line</span>
 			</a>
 			<details class="ancestor-details">
 				<summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
@@ -290,20 +291,23 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
 
 <!-- -------------Top Surnames dv6------------------------------------------------->
 	<div class="top_surnames">
-		<span class="header">Top Surnames</span>
+		<div class="top-surnames-heading">
+			<h2>Top surnames</h2>
+			<a class="top-surnames-all" href="surnames-all.php">Search all surnames</a>
+		</div>
 		<?php 
+		$topSurnameChipMode = true;
 		include_once($rootpath."/add_ons/surnames-top10.php");
 		?>
-		<a href="surnames-all.php"><?php echo "Search All Surnames" ?></a>
 	</div>
 </div>
 
 <!------------Privacy-------------------------------------->
 	<div class = "welcomeText_1" style="margin-bottom:">
-		<p><?php echo ""; //$b_general; ?></p>
 		<p><?php echo $privacy; ?> </p>
 	</div>
 
 <?php
 tng_footer( "" );
+include("footer-custom.php");
 ?>
