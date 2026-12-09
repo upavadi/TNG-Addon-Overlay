@@ -811,3 +811,27 @@ table.born-article-table {
   border-radius: 10px;
 }
 }
+/* Account actions in the custom navigation bar. */
+.menu .menu-account-links {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu .menu-account-links a,
+.menu .menu-account-links a:visited {
+    color: #fff !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.menu .menu-account-links a:hover,
+.menu .menu-account-links a:focus-visible {
+    color: #fff !important;
+    text-decoration-thickness: 2px;
+}
+
+.menu .menu-account-separator {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: normal;
+}
