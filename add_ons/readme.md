@@ -1,6 +1,6 @@
 # Upavadi TNG site changes
 
-**TNG version:** 14.0.6
+**TNG version:** 14.0.6 installed
 
 ## Purpose
 
