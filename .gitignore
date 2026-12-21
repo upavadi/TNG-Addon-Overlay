@@ -5,6 +5,7 @@
 !.gitignore
 !index.php
 !footer.php
+!topmenu-2.php
 
 # Whitelist these directories and all their contents
 !css/
