@@ -18,6 +18,7 @@ The aim is to keep family history, articles, photographs and account access in o
 | `add_ons/custom-menu/coremenu_items.php` | Holds links for Articles and Anniversaries in the mobile hamburger menu. It requires a small include in TNG's `genlib.php` to run. |
 | `add_ons/custom-menu/topmenu-json1.json` | Defines custom desktop menu items and visibility settings. |
 | `add_ons/custom-menu/topmenu-menu.css` | Styles the custom desktop menu. |
+| `add_ons/site-overrides/` | Snapshots of the active root `index.php`, `footer.php` and `topmenu-2.php`, kept for manual restoration. Refresh these copies when the active files change. |
 | `articles/Diwan-of-Gondal-by-Rajendra-Dave-English.pdf` | English translation associated with the Pranshanker Joshi story. |
 | `articles/Gandhiji's Classmate-by-Padmanabh-English.pdf` | English translation by Padmanabh Joshi. |
 | `articles/Gandhiji's Classmate-rajendra-and-Padmanabh-English.pdf` | Combined English translation by Rajendra Dave and Padmanabh Joshi, linked from the homepage story card. |
@@ -30,7 +31,8 @@ The Gujarati source articles are served from `histories/Pranshankar_B.Joshi_1.ph
 | File | Purpose of changes |
 | --- | --- |
 | `index.php` | Reworks the homepage: welcome and access panels, elder cards, On This Day, Random Photo, Top Surnames and four Stories & Articles cards. The Gandhi story includes links to the English translations and Gujarati sources. |
-| `footer.php` | Provides the custom site footer and useful links, including the privacy notice. Select it through the TNG custom-footer setting. |
+| `footer.php` | Provides the custom site footer and useful links, including the privacy notice. |
+| `topmenu-2.php` | Custom header selected in Setup → Paths and Folders → Site Design and Definition → Custom Header. It can also be selected through `$customheader` in `config.php`. |
 | `css/TngHomePage.css` | Holds homepage, events, story, footer and privacy-page styling. Mobile-specific rules in `css/tngmobile.css` are not to be edited for these changes. |
 | `add_ons/gone2.php` | Changes the homepage event table into horizontal event rows. |
 | `add_ons/y_today_3.php` | Adds full-width event rows, date grouping and logged-out aggregation for living-person events. |
@@ -39,20 +41,17 @@ The Gujarati source articles are served from `histories/Pranshankar_B.Joshi_1.ph
 
 ## TNG core integration
 
-The custom mobile menu add-on is not self-installing. To expose Articles and Anniversaries in the hamburger menu, add its menu lines in the mobile core-menu construction in `genlib.php`, near the point where the core menu list is built. Back up the TNG core file before editing it and recheck this integration after a TNG upgrade, because an upgrade may replace `genlib.php`.
-
-The mobile menu lines are currently kept in `add_ons/custom-menu/coremenu_items.php` as a reference. Before including this file directly from `genlib.php`, remove its standalone HTML wrappers and confirm the Anniversaries URL. The core menu lines should use this shape:
-
-```php
-$menu .= "<li><a href=\"{$tngdomain}/articles/articles-list.php\" class=\"mobileicon\" onclick=\"showSubMenu()\">Articles</a></li>\n";
-$menu .= "<li><a href=\"{$tngdomain}/anniversaries.php\" class=\"mobileicon\" onclick=\"showSubMenu()\">Anniversaries</a></li>\n";
-```
+The mobile menu additions are in `add_ons/custom-menu/coremenu_items.php`. `genlib.php` includes this file inside `tng_mobileicons()` after the standard left-side links. Keep that include when updating TNG, and check it after any core upgrade because an upgrade may replace `genlib.php`.
 
 The custom desktop menu is configured separately using `add_ons/custom-menu/topmenu-json1.json` and `add_ons/custom-menu/topmenu-menu.css`.
 
-`topmenu-2.php` is also listed as a manually updated core navigation file. Confirm its current changes against the installed TNG version when deploying.
+The selected header file is `topmenu-2.php`, configured as described above. It is a custom site file, not a TNG core patch.
 
-Core-file changes and deployment are managed manually. Do not overwrite local TNG core files without reviewing the changes against the installed TNG version.
+## Restoring the root site files
+
+The working copies in the site root are `index.php`, `footer.php` and `topmenu-2.php`. Matching snapshots are stored in `add_ons/site-overrides/` so they are easy to find and restore. To restore one, copy the matching snapshot back to the site root. When changing a working file, refresh its snapshot as well. These are site overrides; they are not stock TNG core files.
+
+The mobile-menu hook in `genlib.php` is a separate TNG core integration. Review it against the installed TNG version before replacing or upgrading that file.
 
 ## Notes
 
