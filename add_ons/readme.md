@@ -17,7 +17,7 @@ The aim is to keep family history, articles, photographs and account access in o
 | `add_ons/surnames-top10.php` | Provides the homepage’s top-surname list and chip display. |
 | `add_ons/privacy-policy.php` | Displays the site's privacy notice. |
 | `add_ons/stories-images/` | Images used by the homepage Stories & Articles cards. |
-| `add_ons/custom-menu/coremenu_items.php` | Holds links for Articles and Anniversaries in the mobile hamburger menu. It requires a small include in TNG's `genlib.php` to run. |
+| `add_ons/custom-menu/coremenu_items.php` | Adds Articles and Anniversaries links to the mobile hamburger menu. It is included by `genlib.php` inside `tng_mobileicons()`. |
 | `add_ons/custom-menu/topmenu-json1.json` | Defines custom desktop menu items and visibility settings. |
 | `add_ons/custom-menu/topmenu-menu.css` | Styles the custom desktop menu. |
 | `add_ons/site-overrides/` | Snapshots of the active root `index.php`, `footer.php` and `topmenu-2.php`, kept for manual restoration. Refresh these copies when the active files change. |
@@ -43,7 +43,14 @@ The Gujarati source articles are served from `histories/Pranshankar_B.Joshi_1.ph
 
 ## TNG core integration
 
-The mobile menu additions are in `add_ons/custom-menu/coremenu_items.php`. `genlib.php` includes this file inside `tng_mobileicons()` after the standard left-side links. Keep that include when updating TNG, and check it after any core upgrade because an upgrade may replace `genlib.php`.
+The mobile menu additions are kept in `add_ons/custom-menu/coremenu_items.php`. This file contains only two PHP statements that append links to the `$menu` string:
+
+```php
+$menu .= "<li><a href=\"{$tngdomain}/articles/articles-list.php\" class=\"mobileicon\" onclick=\"showSubMenu()\">Articles</a></li>\n";
+$menu .= "<li><a href=\"{$tngdomain}/anniversaries.php\" class=\"mobileicon\" onclick=\"showSubMenu()\">Anniversaries</a></li>\n";
+```
+
+In TNG v14.0.6, `genlib.php` calls this file from `tng_mobileicons()`. The include is placed after the standard left-side menu links and before the right-side links are appended. The function declares `$tngdomain` as a global, so the included file can use it to build the URLs. Keep the include when updating TNG and check it after an upgrade, because an upgrade may replace `genlib.php`.
 
 The custom desktop menu is configured separately using `add_ons/custom-menu/topmenu-json1.json` and `add_ons/custom-menu/topmenu-menu.css`.
 
@@ -53,10 +60,9 @@ The selected header file is `topmenu-2.php`, configured as described above. It i
 
 The working copies in the site root are `index.php`, `footer.php` and `topmenu-2.php`. Matching snapshots are stored in `add_ons/site-overrides/` so they are easy to find and restore. To restore one, copy the matching snapshot back to the site root. When changing a working file, refresh its snapshot as well. These are site overrides; they are not stock TNG core files.
 
-The mobile-menu hook in `genlib.php` is a separate TNG core integration. Review it against the installed TNG version before replacing or upgrading that file.
+The mobile-menu hook in `genlib.php` is the project's one required TNG core integration. Review it against the installed TNG version before replacing or upgrading that file.
 
 ## Notes
 
-- Sample dates and relationships in design-review documents are placeholders; use the site's real data and privacy rules.
 - Keep details about living people behind the relevant account permissions.
 - Add future homepage story details and links to `index.php`, and place their images in `add_ons/stories-images/`.
