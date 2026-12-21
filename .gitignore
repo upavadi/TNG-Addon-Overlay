@@ -4,6 +4,7 @@
 # Whitelist specific files
 !.gitignore
 !index.php
+!footer.php
 
 # Whitelist these directories and all their contents
 !css/

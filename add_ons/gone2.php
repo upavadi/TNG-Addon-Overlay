@@ -74,23 +74,37 @@ $sql = "SELECT
 			}
 		}
 		unset($r);
-	if (!$rows) { ?>
-<span style="font-size:12pt; color: blue;"><br /> There are no events for yesterday, today or tomorrow.</span>
+if (!$rows) { ?>
+<p class="home-on-this-day-empty">No events for yesterday, today or tomorrow.</p>
 <?php
 } else {
-?>	<div style="overflow-x:auto;">
-<table class="born-article-table" >
-    <tbody>
-	<th class="born-article-table " style="background-color: #EDEDED; text-align: center;">Name</th>
-    <th class="born-article-table" style="background-color: #EDEDED; text-align: center;">Event</th>
-	<th class="born-article-table" style="background-color: #EDEDED; text-align: center;">Years ago</th>
-	<th class="born-article-table" style="background-color: #EDEDED; text-align: center;">Age at Death</th>
+?>	<div class="home-today-events-wrap" style="overflow-x:auto;">
+<table class="home-today-events">
+	<thead>
+		<tr><th>Date</th><th>Person</th><th>Event</th><th>Years ago</th><th>Age at death</th></tr>
+	</thead>
+	<tbody>
 <?php	
 $eventDates = array(
 	date('m-d', strtotime('-1 day')),
 	date('m-d'),
 	date('m-d', strtotime('+1 day'))
 );
+$eventDateLabels = array(
+	$eventDates[0] => array('label' => 'Yesterday', 'date' => strtotime('-1 day')),
+	$eventDates[1] => array('label' => 'Today', 'date' => strtotime('today')),
+	$eventDates[2] => array('label' => 'Tomorrow', 'date' => strtotime('+1 day'))
+);
+usort($rows, function ($rowA, $rowB) use ($eventDates) {
+	$monthDayFor = function ($eventRow) use ($eventDates) {
+		$deathMonthDay = !empty($eventRow['deathdatetr']) ? date('m-d', strtotime($eventRow['deathdatetr'])) : '';
+		if (in_array($deathMonthDay, $eventDates, true)) return $deathMonthDay;
+		return !empty($eventRow['birthdatetr']) ? date('m-d', strtotime($eventRow['birthdatetr'])) : '';
+	};
+	$rankA = array_search($monthDayFor($rowA), $eventDates, true);
+	$rankB = array_search($monthDayFor($rowB), $eventDates, true);
+	return ($rankA === false ? 3 : $rankA) <=> ($rankB === false ? 3 : $rankB);
+});
 foreach ($rows as $birthday): 
         $personId = $birthday['personid'];
 		
@@ -117,52 +131,40 @@ where personID = '{$personId}' AND m.defphoto = 1";
 		$birthday['DeathAge'] = "";
 	}
 	/**********/
-	$birthmonth = substr($birthday['birthdatetr'], -5, 2);
-	$deathmonth = substr($birthday['deathdatetr'], -5, 2);
-	$currentmonth = date("m");
-	If ($currentmonth == $birthmonth) {
-			$bornClass = 'born-highlight';
-		} else {
-			$bornClass = "";
-	}
-	If ($currentmonth == $deathmonth) {
-			$deathClass = 'death-highlight';
-		} else {
-			$deathClass = "";
-	}
 	$deathEvent = !empty($birthday['deathdatetr'])
 		&& in_array(date('m-d', strtotime($birthday['deathdatetr'])), $eventDates, true);
 	if ($deathEvent) {
-		$event = 'DEATH ' . $birthday['deathdate'];
-		$eventClass = $deathClass;
-		$eventYears = $birthday['DeathYears'];
+		$eventLabel = 'Death';
+		$eventDetail = $birthday['deathdate'];
+		$eventClass = 'death-highlight';
+		$eventYears = $birthday['DeathYears'] !== '' ? $birthday['DeathYears'] . ' years ago' : '';
 		$eventDeathAge = $birthday['DeathAge'];
 	} else {
-		$event = 'BIRTH ' . $birthday['birthdate'];
-		$eventClass = $bornClass;
-		$eventYears = $birthday['BirthAge'];
+		$eventLabel = 'Birth';
+		$eventDetail = 'Born ' . $birthday['birthdate'];
+		$eventClass = 'born-highlight';
+		$eventYears = $birthday['BirthAge'] !== '' ? 'Would be ' . $birthday['BirthAge'] : '';
 		$eventDeathAge = $birthday['DeathAge'];
 	}
+	$matchedEventMonthDay = $deathEvent ? date('m-d', strtotime($birthday['deathdatetr'])) : date('m-d', strtotime($birthday['birthdatetr']));
+	$eventDay = $eventDateLabels[$matchedEventMonthDay] ?? array('label' => '', 'date' => time());
+	$personUrl = $tngdomain . 'getperson.php?personID=' . rawurlencode($personId) . '&tree=' . rawurlencode($birthday['gedcom']);
 
 	?>
 
-        <tr>
-            <td class="born-article-table" ><a href="<?php echo $tngdomain; ?>getperson.php?personID=<?php echo $birthday['personid'];?>&tree=<?php echo $birthday['gedcom'];?>">
-			<img src="<?php echo $thumbPath; ?>" class='profile-image' style="width: 125x; padding: 5px"; />
-			<div>
-                <a href="<?php echo $tngdomain; ?>getperson.php?personID=<?php echo $birthday['personid'];?>&tree=<?php echo $birthday['gedcom'];?>">
-                    <?php echo $birthday['firstname'] . " "; ?><?php echo $birthday['lastname']; ?>
-                </a></div>
-            </td>
-            <td class="born-article-table <?php echo $eventClass; ?>" style="text-align: center;"><?php echo $event; ?></td>
-			<td class="born-article-table" style="text-align: center;"><?php echo $eventYears; ?></td>
-            <td class="born-article-table" style="text-align: center;"><?php echo $eventDeathAge; ?></td>
+        <tr class="home-event-row <?php echo $deathEvent ? 'home-event-row-death' : 'home-event-row-birth'; ?>">
+			<td class="home-event-date"><span><?php echo htmlspecialchars(date('D', $eventDay['date']), ENT_QUOTES, 'UTF-8'); ?></span><strong><?php echo htmlspecialchars(date('j M', $eventDay['date']), ENT_QUOTES, 'UTF-8'); ?></strong><small><?php echo htmlspecialchars($eventDay['label'], ENT_QUOTES, 'UTF-8'); ?></small></td>
+			<td><a class="home-event-person" href="<?php echo htmlspecialchars($personUrl, ENT_QUOTES, 'UTF-8'); ?>"><img src="<?php echo htmlspecialchars($thumbPath, ENT_QUOTES, 'UTF-8'); ?>" class="profile-image" alt="" /><span><?php echo htmlspecialchars(trim($birthday['firstname'] . ' ' . $birthday['lastname']), ENT_QUOTES, 'UTF-8'); ?></span></a></td>
+			<td class="home-event-type"><span class="home-event-badge <?php echo htmlspecialchars($eventClass, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($eventLabel, ENT_QUOTES, 'UTF-8'); ?></span><span class="home-event-detail"><?php echo htmlspecialchars($eventDetail, ENT_QUOTES, 'UTF-8'); ?></span></td>
+			<td class="home-event-years"><?php echo htmlspecialchars((string)$eventYears, ENT_QUOTES, 'UTF-8'); ?></td>
+			<td class="home-event-age"><?php echo htmlspecialchars((string)$eventDeathAge, ENT_QUOTES, 'UTF-8'); ?></td>
         </tr>
 
 
     <?php endforeach; 
 
 ?>
+	</tbody>
 </table></div>
 <?php
 }

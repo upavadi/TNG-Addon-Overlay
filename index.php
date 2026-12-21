@@ -20,10 +20,6 @@ $tng_login = $tngdomain."login.php";
 $tng_contact = $tngdomain."suggest.php";
 $tng_register = $tngdomain. "newacctform.php";
 
-/** Home page privacy notice ******************************************************/
-$privacy = "<b>Privacy and Data Protection: </b>
-<br/>To protect your data, we have a closed community. Access to information about living individuals requires approval. All changes are reviewed by administrators.";
-
 /*** Define ancestor variables ****/
 $personAncestor1 = $tngdomain . "/getperson.php?personID=I577&tree=upavadi_1";
 $imageAncestor1 = $tngdomain . "/photos/deceased/thumb_JatashankerBapuji.jpg";
@@ -247,67 +243,124 @@ $ancestorAncestor8 = $tngdomain . "/descend.php?personID=I1366&tree=upavadi_1&di
   </ul>
 </section>
 <!-------------------------------------------------->
-<!-- Add this before your first target div -->
-<div class="flex-container">
-	<!------------On This Day - dv2 -------------------------------------->
-	<div class = "welcomeText_gone">
-		<div class="gone_header">On This Day</div>
-		<div><a href="add_ons/y_today_3.php">  More....</a></div>
-		<?php include("add_ons/gone2.php"); ?>		
+<section class="home-on-this-day" aria-labelledby="home-on-this-day-title">
+	<div class="home-on-this-day-inner">
+		<div class="home-on-this-day-heading">
+			<h2 id="home-on-this-day-title">On This Day</h2>
+			<a href="add_ons/y_today_3.php">More events</a>
+		</div>
+		<?php include("add_ons/gone2.php"); ?>
 	</div>
+</section>
 
-	<!--------------add useful links dv2 ---------------------------------------->
-	<div class="welcomeText_1">
-		<p><span class="header">Useful Links</span></p>
-		<ul>
-		<?php 
-		if( $currentuser ) {
-			//this means you're logged in
-			$personId = ($_SESSION['mypersonID']);
-			echo "<li><a href=\"logout.php\">{$text['mnulogout']}</a></li>\n";
-			echo "<li><a href=\"getperson.php?personID=$personId\">My Page</a></li>\n";
-		}
-		else {
-			//this means you're logged out
-			echo "<li><a href=\"login.php\">{$text['mnulogon']}</a></li>\n";
-			echo "<li><a href=\"newacctform.php\">Request Access</a></li>\n";
-		}
-		echo "<li><a href=\"add_ons/y_today_3.php\">Family events around today</a></li>\n"; 
-		echo "<li><a href=\"anniversaries.php\">Anniversaries</a></li>\n";
-		echo "<li><a href=\"add_ons/search-names.php\">Quick Search</a></li>\n";
-		echo "<li><a href=\"calendar.php\">Calendar</a></li>\n";
-				echo "<li><a href=\"statistics.php\">{$text['mnustatistics']}</a></li>\n";
-		echo "<li><a href=\"suggest.php\">Contact Us</a></li>\n";
-		?>
-		</ul>
-	</div>
-	
-<!-- --- Random Photo - dv5 ------------------------------------------ -->
-	<div class="welcomeText_1 random-photo" >		
-		<div>
-		<?php include("randomphoto.php"); ?>
+<div class="home-media-row">
+	<!-- Random Photo -->
+	<div class="welcomeText_1 random-photo">
+		<div class="random-photo-inner">
+			<h2 class="random-photo-heading">From our archives</h2>
+			<?php include("randomphoto.php"); ?>
 		</div>
 	</div>
 
-<!-- -------------Top Surnames dv6------------------------------------------------->
+	<!-- Top Surnames -->
 	<div class="top_surnames">
 		<div class="top-surnames-heading">
 			<h2>Top surnames</h2>
 			<a class="top-surnames-all" href="surnames-all.php">Search all surnames</a>
 		</div>
-		<?php 
+		<?php
 		$topSurnameChipMode = true;
 		include_once($rootpath."/add_ons/surnames-top10.php");
 		?>
 	</div>
 </div>
 
-<!------------Privacy-------------------------------------->
-	<div class = "welcomeText_1" style="margin-bottom:">
-		<p><?php echo $privacy; ?> </p>
+<?php
+$storyBaseUrl = rtrim($tngdomain, '/') . '/';
+$storyItems = array(
+	array(
+		'title' => 'K. D. Travadi: A Radical Visionary',
+		'description' => 'K. D. Travadi’s voice, loud and clear, thundered across the Kenya Legislative Council chamber as he debated the Civil Service White Paper with Tom Mboya in 1960.',
+		'image' => $storyBaseUrl . 'add_ons/stories-images/KDT_09.jpg',
+		'image_alt' => 'K. D. Travadi',
+		'url' => $storyBaseUrl . 'articles/K_D_Travadi_A_Radical_Visionary.php'
+	),
+	array(
+		'title' => 'No Blacks',
+		'description' => 'It was standard to see signs saying “No Blacks, No Dogs, No Irish.” In 1968, Mahesh Upadhyaya became the first person in the UK to bring a racial discrimination case to court under the Race Relations Act 1968.',
+		'image' => $storyBaseUrl . 'add_ons/stories-images/Mahesh-Upadhyaya1.jpg',
+		'image_alt' => 'Mahesh Upadhyaya',
+		'url' => $storyBaseUrl . 'articles/noBlacks-nocontent.php'
+	),
+	array(
+		'title' => 'A Classmate of Mahatma Gandhi',
+		'description' => 'An historical account based on two Gujarati newspaper articles by Rajendra Dave and Padmanabh Joshi.',
+		'image' => $storyBaseUrl . 'add_ons/stories-images/Pranshankar_B_Joshi.jpg',
+		'image_alt' => 'Pranshanker B. Joshi',
+		'url' => $storyBaseUrl . 'articles/Gandhiji\'s Classmate-rajendra-and-Padmanabh-English.pdf',
+		'primary_link_text' => 'Read the combined English translation',
+		'more_links' => array(
+			array('label' => 'English translation by Padmanabh Joshi', 'url' => $storyBaseUrl . 'articles/Gandhiji\'s Classmate-by-Padmanabh-English.pdf'),
+			array('label' => 'English translation by Rajendra Dave: Diwan of Gondal', 'url' => $storyBaseUrl . 'articles/Diwan-of-Gondal-by-Rajendra-Dave-English.pdf'),
+			array('label' => 'Combined English translation by Rajendra Dave and Padmanabh Joshi', 'url' => $storyBaseUrl . 'articles/Gandhiji\'s Classmate-rajendra-and-Padmanabh-English.pdf'),
+			array('label' => 'Gujarati article by Rajendra Dave', 'url' => $storyBaseUrl . 'histories/Pranshankar_B.Joshi_1.php'),
+			array('label' => 'Gujarati article by Padmanabh Joshi', 'url' => $storyBaseUrl . 'histories/Pranshankar_B.Joshi_2.php')
+		)
+	),
+	array(
+		'title' => 'Our Bapuji',
+		'description' => 'This extract traces Jatashanker (“Bapuji”), son of Juthabhai Upadhyaya, through his teaching career, family life, and years in Aden.',
+		'image' => $storyBaseUrl . 'add_ons/stories-images/Jatashanker Bapuji B02.jpg',
+		'image_alt' => 'Jatashanker Juthabhai Upadhyaya',
+		'url' => $storyBaseUrl . 'articles/Our-Bapuji-Jatashanker-Upadhyaya-English.pdf'
+	)
+);
+
+$featuredStoryCount = 4;
+$storyTotal = count($storyItems);
+if ($storyTotal > $featuredStoryCount) {
+	// Rotate the featured set once per day when more stories are added.
+	$storyRotationDate = date('Y-m-d');
+	usort($storyItems, function ($storyA, $storyB) use ($storyRotationDate) {
+		return strcmp(
+			hash('sha256', $storyRotationDate . $storyA['url']),
+			hash('sha256', $storyRotationDate . $storyB['url'])
+		);
+	});
+}
+$featuredStories = array_slice($storyItems, 0, min($featuredStoryCount, count($storyItems)));
+?>
+<section class="home-stories" aria-labelledby="home-stories-title">
+	<p class="home-stories-eyebrow">FROM OUR ARCHIVE</p>
+	<h2 id="home-stories-title">Stories &amp; Articles</h2>
+	<div class="home-story-list">
+		<?php foreach ($featuredStories as $story): ?>
+			<article class="home-story-card">
+				<a class="home-story-image-link" href="<?php echo htmlspecialchars($story['url'], ENT_QUOTES, $session_charset); ?>">
+					<img class="home-story-image" src="<?php echo htmlspecialchars($story['image'], ENT_QUOTES, $session_charset); ?>" alt="<?php echo htmlspecialchars($story['image_alt'], ENT_QUOTES, $session_charset); ?>" loading="lazy" decoding="async">
+				</a>
+				<div class="home-story-copy">
+					<h3 class="home-story-title"><?php echo htmlspecialchars($story['title'], ENT_QUOTES, $session_charset); ?></h3>
+					<p><?php echo htmlspecialchars($story['description'], ENT_QUOTES, $session_charset); ?><?php if (!empty($story['primary_link_text'])): ?> <a class="home-story-primary-link" href="<?php echo htmlspecialchars($story['url'], ENT_QUOTES, $session_charset); ?>"><?php echo htmlspecialchars($story['primary_link_text'], ENT_QUOTES, $session_charset); ?></a><?php endif; ?></p>
+					<?php if (!empty($story['more_links'])): ?>
+						<details class="home-story-more-details">
+							<summary>More</summary>
+							<ul>
+								<?php foreach ($story['more_links'] as $storyLink): ?>
+									<li><a href="<?php echo htmlspecialchars($storyLink['url'], ENT_QUOTES, $session_charset); ?>"><?php echo htmlspecialchars($storyLink['label'], ENT_QUOTES, $session_charset); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</details>
+					<?php else: ?>
+						<a class="home-story-more" href="<?php echo htmlspecialchars($story['url'], ENT_QUOTES, $session_charset); ?>">More</a>
+					<?php endif; ?>
+				</div>
+			</article>
+		<?php endforeach; ?>
 	</div>
+	<p class="home-stories-all"><a href="<?php echo htmlspecialchars($storyBaseUrl . 'articles/articles-list.php', ENT_QUOTES, $session_charset); ?>">View all stories and articles</a></p>
+</section>
 
 <?php
 tng_footer( "" );
-include("footer-custom.php");
 ?>

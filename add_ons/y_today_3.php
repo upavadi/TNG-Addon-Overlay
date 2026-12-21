@@ -18,10 +18,10 @@ tng_header( "Family events around today", $flags );
 
 $db = mysqli_connect($database_host, $database_username, $database_password, $database_name); 
 
-$less10days = date('d-M-Y', strtotime('-10 days'));
+$rangeStart = strtotime('first day of this month');
+$less10days = date('d-M-Y', $rangeStart);
 $add10days = date('d-M-Y', strtotime('+10 days'));
 $anniversaryDates = array();
-$rangeStart = strtotime('-10 days');
 $rangeEnd = strtotime('+10 days');
 for ($eventDate = $rangeStart; $eventDate <= $rangeEnd; $eventDate = strtotime('+1 day', $eventDate)) {
 	$anniversaryDates[] = date('m-d', $eventDate);
@@ -114,31 +114,71 @@ $result3 = $db3->query($sql3);
 /******************************************************************************************** */
 $NewArray = array_merge($rows, $rows3); // combined Array to include marr anni
 
+// Put all event types in date order so the three display groups stay together.
+$todayDate = new DateTimeImmutable('today');
+$eventOffsetFor = function ($monthDay) use ($todayDate) {
+	if (!preg_match('/^\d{2}-\d{2}$/', $monthDay)) return 0;
+	$closestOffset = 0;
+	$smallestDistance = PHP_INT_MAX;
+	for ($year = (int)$todayDate->format('Y') - 1; $year <= (int)$todayDate->format('Y') + 1; $year++) {
+		$eventDate = DateTimeImmutable::createFromFormat('!Y-m-d', $year . '-' . $monthDay);
+		if (!$eventDate) continue;
+		$offset = (int)$todayDate->diff($eventDate)->format('%r%a');
+		if (abs($offset) < $smallestDistance) {
+			$smallestDistance = abs($offset);
+			$closestOffset = $offset;
+		}
+	}
+	return $closestOffset;
+};
+foreach ($NewArray as &$eventRow) {
+	$eventMonthDay = '';
+	if (!empty($eventRow['marrdatetr'])) {
+		$eventMonthDay = date('m-d', strtotime($eventRow['marrdatetr']));
+	} elseif (!empty($eventRow['birthdatetr']) && in_array(substr($eventRow['birthdatetr'], -5), $anniversaryDates, true)) {
+		$eventMonthDay = substr($eventRow['birthdatetr'], -5);
+	} elseif (!empty($eventRow['deathdatetr'])) {
+		$eventMonthDay = substr($eventRow['deathdatetr'], -5);
+	}
+	$eventRow['_eventOffset'] = $eventOffsetFor($eventMonthDay);
+}
+unset($eventRow);
+usort($NewArray, function ($eventA, $eventB) {
+	return $eventA['_eventOffset'] <=> $eventB['_eventOffset'];
+});
+
+$livingSummaryCounts = array('birthdays' => 0, 'anniversaries' => 0);
+$renderLivingSummary = function ($counts) {
+	$birthdays = $counts['birthdays'];
+	$anniversaries = $counts['anniversaries'];
+	if (!$birthdays && !$anniversaries) return '';
+	if ($birthdays && $anniversaries) {
+		$description = $birthdays . ' ' . ($birthdays === 1 ? 'birthday' : 'birthdays') . ' and ' . $anniversaries . ' ' . ($anniversaries === 1 ? 'marriage anniversary' : 'marriage anniversaries') . ' involve living relatives.';
+	} elseif ($birthdays) {
+		$description = $birthdays === 1 ? '1 birthday of a living relative.' : $birthdays . ' birthdays of living relatives.';
+	} else {
+		$description = $anniversaries === 1 ? '1 marriage anniversary involving a living relative.' : $anniversaries . ' marriage anniversaries involving living relatives.';
+	}
+	return '<div class="family-event-living-summary"><span class="family-event-living-icon" aria-hidden="true"></span><p>' . htmlspecialchars($description, ENT_QUOTES, 'UTF-8') . '</p><a class="btn-detail" href="../login.php">Log in to see them</a></div>';
+};
+
 ?>
 
 <link rel="stylesheet" type="text/css" href="<?php echo $tngdomain. '/css/TngHomePage.css' ; ?>">
 
-<p>
-<div class="article-text">
+
+<main class="family-events-page">
 	<h1 class="article-title">Family events around today</h1>
-</p>
-<div class="info-bar">
-<p>Births, marriages and deaths from <?php echo $less10days; ?> to <?php echo $add10days; ?> <br><b>
-
-<?php 
-if (!$currentuser) 		
-
-echo "Living-person details are private. <a class='btn-detail' href='../login.php'>Log In </a>to view all available information.";
-?>
-</p>
-</div>
-<table class="born-article-table" >
-    
-    <th class="born-article-table " style="width: 240px; background-color: #EDEDED; text-align: center;">Person / couple</th>    
-	<th class="born-article-table " style="background-color: #EDEDED; text-align: center;">Event</th>
-    <th  class="born-article-table" style="background-color: #EDEDED; text-align: center;">Years ago</th>
-	<th class="born-article-table" style="background-color: #EDEDED; text-align: center;">Age at Death</th>
-	
+	<div class="family-events-intro">
+		<p>Births, marriages and deaths from <?php echo htmlspecialchars($less10days, ENT_QUOTES, 'UTF-8'); ?> to <?php echo htmlspecialchars($add10days, ENT_QUOTES, 'UTF-8'); ?></p>
+		<?php if (!$currentuser): ?>
+			<p class="family-events-privacy"><strong>Living-person details are private. <a href="../login.php">Log In</a> to view all available information.</strong></p>
+		<?php endif; ?>
+	</div>
+<section class="family-events-list" aria-label="Family events">
+	<div class="family-events-labels" aria-hidden="true">
+		<span>Date</span><span>Person / couple</span><span>Event</span><span>Years ago</span><span>Age at Death</span>
+	</div>
     
 <?php
 /*********For loop  ******************************************************* */
@@ -242,6 +282,30 @@ where personID IN {$personList} AND m.defphoto = 1";
 		$birthIsSelected = in_array($birthMd, $anniversaryDates, true);
 		$deathIsSelected = in_array($deathMd, $anniversaryDates, true);
 		$marrIsSelected = in_array($marrMd, $anniversaryDates, true);
+		$selectedMonthDay = $marrIsSelected ? $marrMd : ($birthIsSelected ? $birthMd : $deathMd);
+		$eventOffset = $eventOffsetFor($selectedMonthDay);
+		$eventGroup = $eventOffset < 0 ? 'earlier' : ($eventOffset === 0 ? 'today' : 'coming');
+		$eventDisplayDate = $todayDate->modify(($eventOffset > 0 ? '+' : '') . $eventOffset . ' days');
+		$hasLivingPerson = $marrIsSelected
+			? (($birthevent['living1'] ?? '0') == '1' || ($birthevent['living2'] ?? '0') == '1')
+			: (($birthevent['living'] ?? '0') == '1');
+		if (!isset($lastEventGroup) || $lastEventGroup !== $eventGroup) {
+			if (isset($lastEventGroup) && !$currentuser) {
+				echo $renderLivingSummary($livingSummaryCounts);
+			}
+			$livingSummaryCounts = array('birthdays' => 0, 'anniversaries' => 0);
+			$groupTitle = $eventGroup === 'earlier' ? 'Earlier this month' : ($eventGroup === 'today' ? 'Today' : 'Coming up');
+			echo '<h2 class="family-event-group-title">' . $groupTitle . '</h2>';
+			$lastEventGroup = $eventGroup;
+		}
+		if (!$currentuser && $hasLivingPerson) {
+			if ($marrIsSelected) {
+				$livingSummaryCounts['anniversaries']++;
+			} elseif ($birthIsSelected) {
+				$livingSummaryCounts['birthdays']++;
+			}
+			continue;
+		}
 
 		$event = "";
 		$eventClass = "";
@@ -275,7 +339,7 @@ where personID IN {$personList} AND m.defphoto = 1";
 	if (!$currentuser && $birthevent['living'] == "1") {
 		$eventBirthday = "";		
 	}
-	if (!$currentuser && $birthevent['living2'] == "1") {
+	if (!$currentuser && $marrIsSelected && $hasLivingPerson) {
 		$eventMarrday = "";		
 	}
 	if ($birthIsSelected && $eventBirthday) {
@@ -291,8 +355,9 @@ where personID IN {$personList} AND m.defphoto = 1";
 ?>
 
 
-        <tr>
-            <td class="born-article-table">
+        <article class="family-event-card">
+            <div class="family-event-date"><?php if (!$currentuser && $hasLivingPerson): ?><strong>Private</strong><?php else: ?><span><?php echo htmlspecialchars($eventDisplayDate->format('D'), ENT_QUOTES, 'UTF-8'); ?></span><strong><?php echo htmlspecialchars($eventDisplayDate->format('j M'), ENT_QUOTES, 'UTF-8'); ?></strong><?php endif; ?></div>
+            <div class="family-event-people">
 				<div class="born-person-list">
 				<?php
 				foreach($personIds as $personId):
@@ -310,32 +375,31 @@ where personID IN {$personList} AND m.defphoto = 1";
 			<?php 
 		endforeach; ?>
 				</div>
-			</td>
-        <!--event -->    
-			<td class="born-article-table <?php echo $eventClass; ?>" ><?php echo $event; ?>
-			</td>
-		<!---- Years ------->	
-		<td class="born-article-table " style="text-align: center;"><?php echo $eventYears; ?>
-		</td>
-		<!---Age at Death  -------->
-		<td class="born-article-table" style="text-align: center;"><?php echo $eventDeathYears; ?>
-		</td>
+			</div>
+			<div class="family-event-type <?php echo $eventClass; ?>"><?php echo $event; ?></div>
+			<div class="family-event-years"><span class="family-event-mobile-label">Years ago</span><?php echo $eventYears; ?></div>
+			<div class="family-event-age"><span class="family-event-mobile-label">Age at Death</span><?php echo $eventDeathYears; ?></div>
 			
 
-        </tr>
+        </article>
 
 <?php 
 
 endforeach; 
 
+if (isset($lastEventGroup) && !$currentuser) {
+	echo $renderLivingSummary($livingSummaryCounts);
+}
+
 ?>
 
 
-</table>
+</section>
 
 <div>
 <p class="center"><a class="btn-detail" href="../index.php">Back to Home Page</a></p>
 </div>
+</main>
 
 
 <?php

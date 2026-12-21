@@ -245,6 +245,127 @@
 	text-underline-offset: 3px;
 }
 
+.home-stories {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1400px;
+	margin: 30px auto 36px;
+	padding: 0 clamp(18px, 4vw, 48px);
+	text-align: left;
+}
+
+.home-stories-eyebrow {
+	margin: 0 0 4px;
+	color: #526770;
+	font-size: 0.82rem;
+	font-weight: bold;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.home-stories > h2 {
+	margin: 0 0 16px;
+	color: #1f3f57;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.home-story-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.home-story-card {
+	display: grid;
+	grid-template-columns: clamp(100px, 14vw, 160px) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(12px, 2vw, 18px);
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 8px;
+	border: 1px solid #b5d2d6;
+	border-radius: 5px;
+	background: #e0fbfc;
+}
+
+.home-story-image-link {
+	display: block;
+	width: 100%;
+}
+
+.home-story-image {
+	display: block;
+	width: 100%;
+	height: clamp(82px, 10vw, 112px);
+	object-fit: cover;
+	object-position: center;
+}
+
+.home-story-title {
+	margin: 0 0 4px;
+	color: #d77600;
+	font-family: "Open Sans", Helvetica, Arial, sans-serif;
+	font-size: 1.12rem;
+	line-height: 1.35;
+}
+
+.home-story-copy p {
+	margin: 0;
+	color: #263b45;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.home-story-more,
+.home-story-more:visited {
+	color: #005689;
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+.home-story-primary-link,
+.home-story-primary-link:visited,
+.home-story-more-details a,
+.home-story-more-details a:visited {
+	color: #005689;
+	font-weight: bold;
+}
+
+.home-story-more-details {
+	margin-top: 8px;
+	font-size: 0.92rem;
+}
+
+.home-story-more-details summary {
+	width: fit-content;
+	color: #005689;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+.home-story-more-details ul {
+	margin: 6px 0 0;
+	padding-left: 18px;
+}
+
+.home-story-more-details li + li {
+	margin-top: 4px;
+}
+
+.home-stories-all {
+	margin: 14px 0 0;
+	text-align: right;
+}
+
+.home-stories-all a,
+.home-stories-all a:visited {
+	color: #005689;
+	font-weight: bold;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .top-surname-chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -360,6 +481,244 @@
 
 .death-highlight {
     background-color: #ADD8E6;
+}
+
+/* Full-width horizontal event cards on the Family events page. */
+.family-events-page {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0 auto;
+	padding: 0 clamp(12px, 2vw, 30px);
+}
+
+.family-events-page > .article-title {
+	margin: 0;
+	text-align: left;
+}
+
+.family-events-intro {
+	margin: 0 0 20px;
+	color: #405561;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.family-events-intro p {
+	margin: 6px 0 0;
+}
+
+.family-events-privacy {
+	color: #263b45;
+}
+
+.family-events-privacy a,
+.family-events-privacy a:visited {
+	color: #005689;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.family-events-list {
+	width: 100%;
+	margin: 0 auto 24px;
+}
+
+.family-event-group-title {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 26px 0 8px;
+	padding: 9px 14px;
+	border-left: 5px solid #d77600;
+	background: #eaf4f7;
+	color: #1f3f57;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.35rem;
+}
+
+.family-event-living-summary {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	width: 100%;
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border: 1px dashed #8dbdc7;
+	border-radius: 8px;
+	background: #e0fbfc;
+}
+
+.family-event-living-icon {
+	position: relative;
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #c5dbe1;
+}
+
+.family-event-living-icon::before {
+	position: absolute;
+	top: 8px;
+	left: 15px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #708d98;
+	content: "";
+}
+
+.family-event-living-icon::after {
+	position: absolute;
+	bottom: 7px;
+	left: 9px;
+	width: 26px;
+	height: 16px;
+	border-radius: 14px 14px 8px 8px;
+	background: #708d98;
+	content: "";
+}
+
+.family-event-living-summary p {
+	flex: 1 1 260px;
+	margin: 0;
+	color: #263b45;
+	font-size: 1rem;
+	line-height: 1.45;
+}
+
+.family-event-living-summary .btn-detail {
+	margin-left: auto;
+}
+
+.family-events-labels {
+	box-sizing: border-box;
+	width: 100%;
+	border-bottom: 2px solid #8daeb9;
+	background: #f4f8f9;
+}
+
+.family-events-labels,
+.family-event-card {
+	display: grid;
+	grid-template-columns: minmax(78px, 0.45fr) minmax(0, 2.2fr) minmax(160px, 1.4fr) minmax(90px, 0.6fr) minmax(120px, 0.8fr);
+	align-items: center;
+	gap: 12px;
+}
+
+.family-events-labels {
+	padding: 8px 14px;
+	color: #263b45;
+	font-weight: bold;
+	text-align: center;
+}
+
+.family-event-card {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 96px;
+	margin: 0 0 10px;
+	padding: 12px 14px;
+	border: 1px solid #b5d2d6;
+	border-radius: 8px;
+	background: #e0fbfc;
+	box-shadow: 0 2px 4px rgba(30, 58, 70, 0.14);
+}
+
+.family-event-date {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: #526770;
+	line-height: 1.2;
+	text-align: center;
+}
+
+.family-event-date strong {
+	color: #263b45;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.25rem;
+}
+
+.family-event-people .born-person-list {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+}
+
+.family-event-people .born-person-link {
+	grid-template-columns: 52px minmax(0, 1fr);
+	gap: 8px;
+	max-width: 48%;
+}
+
+.family-event-people .born-person-link .profile-image {
+	width: 52px;
+	height: 52px;
+}
+
+.family-event-type {
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border-radius: 5px;
+	font-weight: bold;
+	text-align: center;
+}
+
+.family-event-years,
+.family-event-age {
+	text-align: center;
+}
+
+.family-event-mobile-label {
+	display: none;
+}
+
+@media screen and (min-width: 701px) {
+	.family-event-date {
+		display: flex;
+	}
+}
+
+@media screen and (max-width: 700px) {
+	.family-events-labels {
+		display: none;
+	}
+
+	.family-event-card {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.family-event-people {
+		grid-column: 1 / -1;
+	}
+
+	.family-event-people .born-person-link {
+		max-width: 100%;
+	}
+
+	.family-event-type {
+		grid-column: 1 / -1;
+	}
+
+	.family-event-years,
+	.family-event-age {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.family-event-mobile-label {
+		display: inline;
+		color: #526770;
+		font-size: 0.85rem;
+		font-weight: bold;
+	}
 }
 
 .article_header {
@@ -610,6 +969,7 @@ table.born-article-table {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
+		height: 100%;
 		min-height: 250px;
 		max-width: none;
 		padding: 30px 34px;
@@ -646,7 +1006,9 @@ table.born-article-table {
 	.home-intro-card {
 		box-sizing: border-box;
 		width: 100%;
+		height: 100%;
 		min-height: 250px;
+		margin-top: 0;
 		justify-self: stretch;
 		display: flex;
 		flex-direction: column;
@@ -834,4 +1196,587 @@ table.born-article-table {
 .menu .menu-account-separator {
     color: rgba(255, 255, 255, 0.72);
     font-weight: normal;
+}
+
+/* Site footer based on the homepage design review. */
+.site-footer {
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 0;
+	padding: 26px clamp(20px, 4vw, 42px) 18px;
+	background: #446d87;
+	color: #fff;
+	font-family: "Open Sans", Helvetica, Arial, sans-serif;
+	font-size: 14px;
+}
+
+.site-footer-main {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1.25fr 1fr 1fr;
+	gap: clamp(28px, 6vw, 90px);
+}
+
+.site-footer h2 {
+	margin: 0 0 10px;
+	color: #fff;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.25rem;
+	line-height: 1.25;
+}
+
+.site-footer-about p {
+	max-width: 32em;
+	margin: 0;
+	line-height: 1.55;
+}
+
+.site-footer-group ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer-group li + li {
+	margin-top: 9px;
+}
+
+.site-footer-about-links {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer-about-links li + li {
+	margin-top: 9px;
+}
+
+.site-footer a,
+.site-footer a:visited {
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+	color: #fff;
+	text-decoration-thickness: 2px;
+}
+
+.site-footer-bottom {
+	max-width: 1400px;
+	margin: 26px auto 0;
+	padding-top: 14px;
+	border-top: 1px solid rgba(255, 255, 255, 0.28);
+	text-align: center;
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+
+.privacy-policy-page {
+	box-sizing: border-box;
+	width: min(100% - 32px, 920px);
+	margin: 32px auto;
+	padding: clamp(20px, 4vw, 42px);
+	background: #fff;
+	border: 1px solid #d6e2e5;
+	border-radius: 10px;
+	color: #263b45;
+	font-family: "Open Sans", Helvetica, Arial, sans-serif;
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.privacy-policy-page h1,
+.privacy-policy-page h2 {
+	color: #1f3f57;
+	font-family: Georgia, "Times New Roman", serif;
+	line-height: 1.3;
+}
+
+.privacy-policy-page h1 {
+	margin: 0 0 8px;
+	font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.privacy-policy-page h2 {
+	margin: 28px 0 8px;
+	font-size: 1.5rem;
+}
+
+.privacy-policy-page p {
+	margin: 0 0 14px;
+}
+
+.privacy-policy-page ul {
+	margin: 0 0 18px;
+	padding-left: 1.4rem;
+}
+
+.privacy-policy-page li + li {
+	margin-top: 8px;
+}
+
+.privacy-policy-page a,
+.privacy-policy-page a:visited {
+	color: #005689;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.privacy-policy-updated {
+	color: #526770;
+	font-size: 1rem;
+}
+
+/* Homepage desktop alignment for the event, photo, and story sections. */
+@media screen and (min-width: 901px) {
+	.flex-container {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+		gap: 20px;
+		width: 100%;
+		max-width: 1500px;
+		margin: 20px auto 0;
+		padding: 0 clamp(18px, 3vw, 42px);
+		align-items: stretch;
+	}
+
+	.flex-container > .welcomeText_gone,
+	.flex-container > .random-photo {
+		box-sizing: border-box;
+		width: auto;
+		min-width: 0;
+		min-height: 300px;
+		margin: 0;
+		padding: 18px;
+	}
+
+	.flex-container > .top_surnames {
+		grid-column: 1 / -1;
+	}
+
+	.welcomeText_gone > div:first-child {
+		font-size: 1.25rem;
+		font-weight: bold;
+	}
+
+	.welcomeText_gone > div:nth-child(2) {
+		margin: 4px 0 10px;
+	}
+
+	.welcomeText_gone > div[style*="overflow-x"] {
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.welcomeText_gone table.born-article-table {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		table-layout: auto;
+	}
+
+	.welcomeText_gone .profile-image {
+		max-width: 72px;
+		height: auto;
+	}
+
+	.random-photo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.random-photo .indexphototable {
+		max-width: 100%;
+	}
+
+	.random-photo .indexphoto {
+		max-width: 100%;
+		max-height: 250px;
+		width: auto;
+		height: auto;
+	}
+
+	.home-stories {
+		box-sizing: border-box;
+		width: 100vw;
+		max-width: none;
+		margin: 28px 0 36px calc(50% - 50vw);
+		padding: 0 clamp(28px, 6vw, 80px);
+	}
+
+	.home-stories .home-story-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.home-story-card {
+		grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+		align-items: start;
+		gap: 12px;
+		padding: 12px;
+	}
+
+	.home-story-image {
+		height: 120px;
+	}
+}
+
+/* Full-width On This Day rows, with photo and surnames in the next desktop row. */
+@media screen and (min-width: 901px) {
+	.home-on-this-day {
+		box-sizing: border-box;
+		width: 100%;
+		margin: 24px auto 0;
+		padding: 0 clamp(28px, 6vw, 80px);
+	}
+
+	.home-on-this-day-inner {
+		width: 100%;
+		max-width: none;
+		margin: 0 auto;
+	}
+
+	.home-on-this-day-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 14px;
+		max-width: none;
+		margin: 0 auto 10px;
+	}
+
+	.home-on-this-day-heading h2 {
+		margin: 0;
+		color: #1f3f57;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(1.6rem, 2.5vw, 2rem);
+	}
+
+	.home-on-this-day-heading a,
+	.home-on-this-day-heading a:visited {
+		color: #005689;
+		font-weight: bold;
+	}
+
+	.home-today-events-wrap {
+		width: 100%;
+		max-width: none;
+		margin: 0 auto;
+		overflow-x: auto;
+	}
+
+	table.home-today-events {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		margin: 0 auto;
+		border: 0;
+		border-collapse: separate;
+		border-spacing: 0;
+		background: transparent;
+	}
+
+	.home-today-events thead,
+	.home-today-events tbody {
+		display: block;
+		width: 100%;
+	}
+
+	.home-today-events thead tr,
+	.home-today-events tbody tr {
+		display: grid;
+		grid-template-columns: minmax(78px, 0.45fr) minmax(0, 2.2fr) minmax(160px, 1.4fr) minmax(120px, 0.8fr) minmax(120px, 0.8fr);
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+	}
+
+	.home-today-events thead tr {
+		box-sizing: border-box;
+		margin: 0 0 8px;
+		padding: 8px 14px;
+		border-bottom: 2px solid #8daeb9;
+		background: #f4f8f9;
+		color: #263b45;
+	}
+
+	.home-today-events th {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		text-align: center;
+	}
+
+	.home-today-events tbody tr {
+		box-sizing: border-box;
+		min-height: 86px;
+		margin: 0 0 10px;
+		padding: 10px 14px;
+		border: 1px solid #b5d2d6;
+		border-left: 5px solid #2b7a55;
+		border-radius: 8px;
+		background: #c9f0f4;
+		box-shadow: 0 2px 4px rgba(30, 58, 70, 0.12);
+	}
+
+	.home-today-events tbody tr.home-event-row-death {
+		border-left-color: #718391;
+		background: #ADD8E6;
+	}
+
+	.home-today-events td {
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.home-event-date {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		color: #526770;
+		line-height: 1.15;
+		text-align: center;
+	}
+
+	.home-event-date strong {
+		color: #263b45;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.2rem;
+	}
+
+	.home-event-date small {
+		margin-top: 2px;
+		font-size: 0.76rem;
+	}
+
+	.home-event-person {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: #1f3f57;
+		font-weight: bold;
+		text-decoration: none;
+	}
+
+	.home-event-person .profile-image {
+		flex: 0 0 56px;
+		width: 56px;
+		height: 56px;
+		border: 1px solid #b5d2d6;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	.home-event-type {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 5px;
+	}
+
+	.home-event-badge {
+		display: inline-flex;
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 0.88rem;
+		font-weight: bold;
+	}
+
+	.home-event-badge.born-highlight {
+		background: #bfe8d2;
+		color: #155b3a;
+	}
+
+	.home-event-badge.death-highlight {
+		background: #d4dfe5;
+		color: #405766;
+	}
+
+	.home-event-detail {
+		color: #405561;
+		font-size: 0.9rem;
+	}
+
+	.home-event-years,
+	.home-event-age {
+		color: #263b45;
+		font-weight: bold;
+	}
+
+	.home-on-this-day-empty {
+		max-width: none;
+		margin: 0 auto;
+		padding: 14px 18px;
+		border-radius: 8px;
+		background: #e0fbfc;
+	}
+
+	.home-media-row {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+		align-items: stretch;
+		gap: 20px;
+		width: 100%;
+		max-width: none;
+		margin: 24px auto 36px;
+		padding: 0 clamp(28px, 6vw, 80px);
+	}
+
+	.home-media-row > .random-photo,
+	.home-media-row > .top_surnames {
+		box-sizing: border-box;
+		width: auto;
+		min-width: 0;
+		min-height: 100%;
+		margin: 0;
+	}
+
+	.home-media-row > .random-photo {
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		padding: 20px;
+	}
+
+	.random-photo-inner {
+		width: 100%;
+		text-align: center;
+	}
+
+	.random-photo-heading {
+		margin: 0 0 14px;
+		color: #1f3f57;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 1.45rem;
+		text-align: left;
+	}
+
+	.home-media-row > .random-photo > div,
+	.home-media-row .indexphototable {
+		max-width: 100%;
+	}
+
+	.home-media-row .indexphoto {
+		max-width: 100%;
+		max-width: 190px;
+		max-height: 190px;
+		width: auto;
+		height: auto;
+	}
+
+	.home-media-row > .top_surnames {
+		width: 100%;
+		max-width: none;
+		border-radius: 12px;
+	}
+}
+
+/* Give the homepage cards one consistent corner and shadow treatment. */
+@media screen and (min-width: 901px) {
+	.family-chart-list .ancestor-card,
+	.home-today-events tbody tr,
+	.family-event-living-summary,
+	.home-media-row > .random-photo,
+	.home-media-row > .top_surnames,
+	.home-story-card {
+		border: 1px solid #b8d8df;
+		border-radius: 12px;
+		box-shadow: 0 3px 8px rgba(30, 58, 70, 0.16);
+	}
+
+	.home-today-events tbody tr.home-event-row-birth {
+		border-left: 5px solid #2b7a55;
+	}
+
+	.home-today-events tbody tr.home-event-row-death {
+		border-left: 5px solid #718391;
+	}
+}
+
+.site-footer-bottom p {
+	margin: 4px 0;
+}
+
+/* Requested accents apply at every viewport size. */
+.home-today-events tbody tr.home-event-row-death {
+	background: #ADD8E6;
+}
+
+.home-today-events tbody tr.home-event-row-birth,
+.home-today-events tbody tr.home-event-row-birth td {
+	background-color: #c9f0f4;
+}
+
+.top_surnames {
+	border-radius: 12px;
+}
+
+@media screen and (max-width: 900px) {
+	.home-media-row {
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		width: 100%;
+		margin: 20px auto 30px;
+		padding: 0 16px;
+	}
+
+	.home-media-row > .random-photo,
+	.home-media-row > .top_surnames {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		min-width: 0;
+		min-height: 0;
+		margin: 0;
+	}
+
+	.home-media-row > .random-photo {
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		padding: 16px;
+	}
+
+	.random-photo-inner {
+		width: 100%;
+		text-align: center;
+	}
+
+	.random-photo-heading {
+		margin: 0 0 12px;
+		text-align: left;
+	}
+
+	.home-media-row .indexphoto {
+		width: auto;
+		max-width: min(190px, 100%);
+		max-height: 190px;
+		height: auto;
+	}
+}
+
+@media screen and (max-width: 700px) {
+	.site-footer-main {
+		grid-template-columns: 1fr;
+		gap: 22px;
+	}
+
+	.site-footer-bottom {
+		margin-top: 22px;
+	}
 }

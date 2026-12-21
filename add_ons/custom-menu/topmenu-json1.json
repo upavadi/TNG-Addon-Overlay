@@ -206,6 +206,65 @@
             "visLoggedIn": 0
         },
         {
+            "name": "Stories",
+            "url": "#4",
+            "visAll": 1,
+            "subitems": [
+                {
+                    "name": "A Radical Visonary",
+                    "url": "\/articles/K_D_Travadi_A_Radical_Visionary.php",
+                    "visAll": 1,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                },
+                {
+                    "name": "Pranshanker Joshi",
+                    "url": "\/articles/Gandhiji's Classmate-rajendra-and-Padmanabh-English.pdf",
+                    "visAll": 1,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                },
+                {
+                    "name": "No Blacks",
+                    "url": "\/articles/noBlacks-nocontent.php",
+                    "visAll": 1,
+                    "visAdmin": 1,
+                    "visLoggedIn": 0
+                },
+                {
+                    "name": "Our Bapuji: Jatashanker J. Upadhyaya",
+                    "url": "\/articles/Our-Bapuji-Jatashanker-Upadhyaya-English.pdf",
+                    "visAll": 1,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                },
+                {
+                    "name": "Story 5",
+                    "url": "\/#",
+                    "visAll": 0,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                },
+                {
+                    "name": "Story 6",
+                    "url": "\/#",
+                    "visAll": 0,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                },
+                
+                {
+                    "name": "Subitem4_6",
+                    "url": "#4\/subitem6",
+                    "visAll": 0,
+                    "visAdmin": 0,
+                    "visLoggedIn": 0
+                }
+            ],
+            "visAdmin": 0,
+            "visLoggedIn": 0
+        },
+        {
             "name": "Admin",
             "url": "#",
             "visAdmin": 1,
@@ -228,7 +287,7 @@
                     "name": "FGW Set up",
                     "url": "\/fgw_setup.php",
                     "visAll": 0,
-                    "visAdmin": 1,
+                    "visAdmin": 0,
                     "visLoggedIn": 0
                 },
                 {
