@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The site is moving from WordPress to TNG (The Next Generation of Genealogy Sitebuilding) as its main platform. TNG stores the family tree in MySQL and uses PHP to present the data, manage accounts and apply privacy settings. The homepage, navigation, footer and supporting pages are being recreated within the TNG site.
+The site is moving from WordPress to TNG (The Next Generation of Genealogy Sitebuilding) as its main platform. This project is running TNG v14.0.6. TNG stores the family tree in MySQL and uses PHP to present the data, manage accounts and apply privacy settings. The homepage, navigation, footer and supporting pages are being recreated within the TNG site.
 
 The aim is to keep family history, articles, photographs and account access in one application, with private information about living people controlled by TNG permissions.
 
